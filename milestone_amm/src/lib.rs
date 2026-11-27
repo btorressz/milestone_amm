@@ -1,3 +1,4 @@
+
 use anchor_lang::prelude::*;
 use anchor_spl::{
     associated_token::AssociatedToken,
@@ -53,6 +54,7 @@ pub mod milestone_amm {
             fee_bps: m.fee_bps,
             deadline_ts: m.deadline_ts,
         });
+
         Ok(())
     }
 
@@ -67,7 +69,7 @@ pub mod milestone_amm {
         // Transfer USDC from authority ATA to vault
         token::transfer(
             CpiContext::new(
-                ctx.accounts.token_program.to_account_info(),
+                ctx.accounts.token_program.key(),
                 Transfer {
                     from: ctx.accounts.authority_usdc.to_account_info(),
                     to: ctx.accounts.vault_usdc.to_account_info(),
@@ -125,7 +127,7 @@ pub mod milestone_amm {
         if usdc_in_fp > 0 {
             token::transfer(
                 CpiContext::new(
-                    ctx.accounts.token_program.to_account_info(),
+                    ctx.accounts.token_program.key(),
                     Transfer {
                         from: ctx.accounts.user_usdc.to_account_info(),
                         to: ctx.accounts.vault_usdc.to_account_info(),
@@ -191,7 +193,7 @@ pub mod milestone_amm {
             ];
             token::transfer(
                 CpiContext::new_with_signer(
-                    ctx.accounts.token_program.to_account_info(),
+                    ctx.accounts.token_program.key(),
                     Transfer {
                         from: ctx.accounts.vault_usdc.to_account_info(),
                         to: ctx.accounts.treasury_usdc.to_account_info(),
@@ -299,7 +301,7 @@ pub mod milestone_amm {
             ];
             token::transfer(
                 CpiContext::new_with_signer(
-                    ctx.accounts.token_program.to_account_info(),
+                    ctx.accounts.token_program.key(),
                     Transfer {
                         from: ctx.accounts.vault_usdc.to_account_info(),
                         to: ctx.accounts.user_usdc.to_account_info(),
@@ -321,7 +323,7 @@ pub mod milestone_amm {
             ];
             token::transfer(
                 CpiContext::new_with_signer(
-                    ctx.accounts.token_program.to_account_info(),
+                    ctx.accounts.token_program.key(),
                     Transfer {
                         from: ctx.accounts.vault_usdc.to_account_info(),
                         to: ctx.accounts.treasury_usdc.to_account_info(),
@@ -435,7 +437,7 @@ pub mod milestone_amm {
         ];
         token::transfer(
             CpiContext::new_with_signer(
-                ctx.accounts.token_program.to_account_info(),
+                ctx.accounts.token_program.key(),
                 Transfer {
                     from: ctx.accounts.vault_usdc.to_account_info(),
                     to: ctx.accounts.user_usdc.to_account_info(),
